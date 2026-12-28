@@ -36,12 +36,14 @@ sutra update <issue-id> --type feature --priority p1    # create cannot set thes
 sutra doc attach <issue-id> --kind design --title "CSV export design" --content "$(cat design.md)"
 
 sutra transcript discover               # lists session files; pick by path
-sutra transcript ingest <path.jsonl> --json    # .id
+sutra transcript ingest <path.jsonl>    # prints the ID first; --json would print the whole session
 sutra transcript link <transcript-id> --issue <issue-id>
 ```
 
-Create the project before ingesting, so its sessions attach to it automatically. If `discover` already
-shows the session as `ingested`, ingest it again: it keeps its ID and picks up the project.
+Create the project before ingesting. A session joins the project only if it was started in exactly the
+project's `--repo` directory, not a subdirectory or worktree; linking it to the issue works either way.
+If `discover` shows a session as `ingested` from before the project existed, ingest it again: it keeps
+its ID and picks up the project.
 
 ## Build a plan
 
@@ -75,6 +77,9 @@ sutra update <step-id> --status in_progress
 sutra update <step-id> --status closed  # once checks and any required review pass
 sutra comment <step-id> --author claude --body "What changed and how it was verified"
 ```
+
+Approval covers the steps the user saw. If the list has gained an issue since then, show it to the
+user before working on it.
 
 Closing the last step leaves the plan and feature open. Close each one yourself when it is done.
 
