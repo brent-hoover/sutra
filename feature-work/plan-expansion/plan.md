@@ -27,7 +27,7 @@ pass and roborev returns P.
 ## Preconditions
 
 - [x] `design.md` approved
-- [x] All `.feature` files in `scenarios/` approved
+- [x] All `features/plan-*.feature` files approved
 - [x] `scope.md` filled with objective, allowlist, and non-goals
 - [x] Open questions resolved (approval modeling/vocabulary/ledger)
 - [x] Worktree rebased onto `develop` (slices 1–11; `project_id` present)
@@ -127,8 +127,7 @@ proof lands in Step 7.)
 
 ### 7. Wire @slice13 scenarios to green
 
-**What:** copy `scenarios/plan-build.feature` and `scenarios/plan-approval.feature`
-into `features/`; add step definitions in new `bdd_slice13_test.go` (driving the
+**What:** add `features/plan-build.feature` and `features/plan-approval.feature`; add step definitions in new `bdd_slice13_test.go` (driving the
 `sutra` CLI via the existing `runCLI` harness); append `@slice13` to
 `implementedTags` in `bdd_test.go` — **comma-joined** (`"…,@slice11,@slice13"`),
 never `||`.
@@ -187,7 +186,7 @@ layer where the invalid-status-filter rejection exists.
 
 ### 11. Wire @slice14 scenarios to green
 
-**What:** copy `scenarios/plan-traversal.feature` into `features/`; add step
+**What:** add `features/plan-traversal.feature`; add step
 definitions in new `bdd_slice14_test.go` (driving `sutra list --parent` via the
 harness); append `@slice14` to `implementedTags` — **comma-joined**.
 
