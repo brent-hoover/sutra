@@ -97,7 +97,8 @@ SUTRA_BACKLOG=1 go test -run TestBacklog ./...
   byte-for-byte, appending a single trailing newline only when absent. Don't add
   trimming or reformatting.
 - **Enums** validate at the API boundary (invalid → 400): status
-  `open|in_progress|closed`, type `feature|bug|task|chore`, priority `p0..p3`,
+  `open|in_progress|closed`, type `feature|bug|task|chore|plan`
+  (`plan` is set only by `BuildPlan`, never by a generic update), priority `p0..p3`,
   doc kind `problem|design|plan|scenarios`, search kind `issue|document|message`.
 - File perms: DB dir `0700`, DB files `0600`.
 
@@ -115,5 +116,7 @@ entity — 1 project = 1 repo; nullable `project_id` on issues/threads;
 transcripts auto-associate by matching their session cwd to `repo_path`), and
 slice 11 (`thread` meta-object grouping issues/documents/transcripts/comments
 many-to-many), and slice 12 (`skill` entity — a stored SKILL.md, global scope —
-with a client-side `skill install` that writes `<skills_dir>/<slug>/SKILL.md`).
+with a client-side `skill install` that writes `<skills_dir>/<slug>/SKILL.md`),
+slice 13 (`plan` issue type: atomic plan-tree build and advisory approval), and
+slice 14 (`parent` filter that lists a plan's tracers in run order).
 Not yet done: deploy to the LAN server box.
