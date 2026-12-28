@@ -146,7 +146,7 @@ To let multiple agents work concurrently after S2 without colliding:
 - **Verify:** `sutra plan build` creates a `plan` issue (approval `pending`) with
   one tracer child per step and a sequential blocking chain; `sutra plan approve`
   moves it to `approved` (idempotent, rejects non-plan); the TUI approves from the
-  detail view. See `feature-work/plan-expansion/`.
+  detail view. See `feature-work/archived/plan-expansion/`.
 
 ## Slice 14: Plan traversal
 - **Stories:** Enumerate a plan's tracers in order · Complete tracers
