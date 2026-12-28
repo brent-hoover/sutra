@@ -27,9 +27,9 @@ marking each tracer `closed`. Everything reuses existing mechanisms
 
 | Feature file | Behavior proven |
 |---|---|
-| `scenarios/plan-build.feature` | Building a `plan` issue + ordered tracer children + blocking chain; ledger entries; single-tracer edge; project scoping (parent-inherited, explicitly-supplied, and unset); rejection of malformed tracer input (empty subject, invalid type, empty steps). |
-| `scenarios/plan-approval.feature` | One-way `pending→approved` with an `updated`/`approval` ledger entry; idempotent re-approve; rejection of non-plan and missing targets. |
-| `scenarios/plan-traversal.feature` | Enumerating a plan's tracers via the `parent` filter in run order with status; empty result for a childless issue; invalid status filter rejected; a closed tracer reflected as `closed` on the next traversal (block edge retained). |
+| `features/plan-build.feature` | Building a `plan` issue + ordered tracer children + blocking chain; ledger entries; single-tracer edge; project scoping (parent-inherited, explicitly-supplied, and unset); rejection of malformed tracer input (empty subject, invalid type, empty steps). |
+| `features/plan-approval.feature` | One-way `pending→approved` with an `updated`/`approval` ledger entry; idempotent re-approve; rejection of non-plan and missing targets. |
+| `features/plan-traversal.feature` | Enumerating a plan's tracers via the `parent` filter in run order with status; empty result for a childless issue; invalid status filter rejected; a closed tracer reflected as `closed` on the next traversal (block edge retained). |
 
 Run all scenarios: `go test -run TestImplemented ./...` (tags `@slice13,@slice14`).
 
