@@ -81,7 +81,8 @@ sutra comment <step-id> --author claude --body "What changed and how it was veri
 Before starting or resuming, check two things:
 
 - **Limits:** read the comments in `sutra view <plan-id>`. When the user approves with a limit ("just the
-  first step") or settles an approach, record it there with `sutra comment <plan-id>`.
+  first step") or settles an approach, record it there with
+  `sutra comment <plan-id> --author claude --body "<the limit or decision>"`.
 - **Added issues:** approval covers only the steps built with the plan. Their `created_at` in
   `sutra list --parent <plan-id> --json` equals the plan's in `sutra view <plan-id> --json`. Show the
   user any issue whose `created_at` differs, and work on it only if they say yes.
