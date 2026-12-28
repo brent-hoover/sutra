@@ -71,15 +71,20 @@ from the parent issue. Set its priority afterwards with `sutra update`.
 
 ```bash
 sutra list --type plan                  # find a plan by title
-sutra list --parent <plan-id>           # steps in run order; the next step is the first not closed
+sutra list --parent <plan-id>           # steps in run order; next is the first built step not closed
 sutra view <step-id>                    # what the step asks for
 sutra update <step-id> --status in_progress
 sutra update <step-id> --status closed  # once checks and any required review pass
 sutra comment <step-id> --author claude --body "What changed and how it was verified"
 ```
 
-Approval covers the steps the user saw. If the list has gained an issue since then, show it to the
-user before working on it.
+Before starting or resuming, check two things:
+
+- **Limits:** read the comments in `sutra view <plan-id>`. When the user approves with a limit ("just the
+  first step") or settles an approach, record it there with `sutra comment <plan-id>`.
+- **Added issues:** approval covers only the steps built with the plan. Their `created_at` in
+  `sutra list --parent <plan-id> --json` equals the plan's in `sutra view <plan-id> --json`. Show the
+  user any issue whose `created_at` differs, and work on it only if they say yes.
 
 Closing the last step leaves the plan and feature open. Close each one yourself when it is done.
 
